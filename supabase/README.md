@@ -18,6 +18,6 @@ All three tables have Row Level Security enabled. Access is granted explicitly t
 
 ## Migration source
 
-The hosted migration is recorded in Supabase. The local CLI-generated migration file still needs to be created and committed when the project is initialized with the Supabase CLI; do not invent a migration version or treat this README as a substitute for that SQL file.
+The hosted migration is recorded in Supabase. The matching SQL migration is committed at `supabase/migrations/20261211231258_initial_identity_and_families.sql`. Keep future schema changes in versioned migration files and verify the hosted migration history after applying them.
 
 Never commit `.env`, database passwords, publishable keys tied to private config, or secret/service-role keys. Client apps must never contain a secret/service-role key.
