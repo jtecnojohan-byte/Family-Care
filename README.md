@@ -1,2 +1,3 @@
 # Family-Care
-Una app para que tus hijos sean controlados sin piedad alguna. Obvio no, es una app de control parental inofensiva.
+
+Una app para acompañar a las familias en el mundo digital y ayudar a poner límites saludables. ¿Controlar cada clic de tus hijos? ¡Uy, tampoco somos el Gran Hermano! Es control parental responsable, con un poquito de humor y mucha transparencia.
