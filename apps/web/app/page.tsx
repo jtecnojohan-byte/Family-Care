@@ -1,10 +1,6 @@
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/server'
 
-export default async function HomePage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-
+export default function HomePage() {
   return (
     <main className="page-shell">
       <header className="topbar">
@@ -18,10 +14,8 @@ export default async function HomePage() {
           <h1>La tecnología funciona mejor cuando <span>la familia va en equipo.</span></h1>
           <p className="lead">Organiza acuerdos, acompaña hábitos digitales y construye rutinas con transparencia y respeto.</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href={user ? '/account' : '/login'}>
-              {user ? 'Ir a mi cuenta' : 'Comenzar'}
-            </Link>
-            {!user && <Link className="button button-quiet" href="/login">Ya tengo cuenta</Link>}
+            <Link className="button button-primary" href="/login">Comenzar</Link>
+            <Link className="button button-quiet" href="/login">Ya tengo cuenta</Link>
           </div>
           <p className="fine-print">Sin vigilancia oculta. Los permisos y acuerdos deben ser claros para todos.</p>
         </div>
