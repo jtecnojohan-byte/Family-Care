@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const code = url.searchParams.get('code')
   const tokenHash = url.searchParams.get('token_hash')
   const requestedType = url.searchParams.get('type')
-  const allowedTypes: EmailOtpType[] = ['signup', 'email']
+  const allowedTypes: EmailOtpType[] = ['signup', 'email', 'recovery']
   const type = allowedTypes.find((candidate) => candidate === requestedType) ?? null
   const supabase = await createClient()
 
@@ -22,7 +22,11 @@ export async function GET(request: NextRequest) {
   }
 
   if (!verified) {
-    return NextResponse.redirect(new URL('/login?message=No%20se%20pudo%20confirmar%20el%20correo.%20Solicita%20un%20nuevo%20enlace.', url.origin))
+    return NextResponse.redirect(new URL('/login?message=No%20se%20pudo%20validar%20el%20enlace.%20Solicita%20uno%20nuevo.', url.origin))
+  }
+
+  if (type === 'recovery') {
+    return NextResponse.redirect(new URL('/update-password', url.origin))
   }
 
   const { data: { user } } = await supabase.auth.getUser()
