@@ -6,6 +6,7 @@ Primera porción funcional de Identity & Access con Next.js App Router y Supabas
 
 - Registro e inicio de sesión con correo y contraseña.
 - Confirmación de correo mediante callback PKCE (y compatibilidad con token hash).
+- Recuperación de contraseña con respuesta neutral y enlace de un solo uso.
 - Sesiones SSR mediante cookies y el proxy de Next.js.
 - Creación idempotente del perfil después de confirmar o iniciar sesión.
 - Página de cuenta protegida y cierre de sesión local.
@@ -36,8 +37,9 @@ En el proyecto Family Care:
 1. Comprueba que el proveedor Email esté habilitado y que **Confirm email** permanezca activado.
 2. Configura Site URL con el dominio real de despliegue.
 3. Añade a Redirect URLs el callback exacto de desarrollo y del dominio real: `/auth/confirm`.
-4. Para producción, configura SMTP propio y revisa límites de envío.
-5. Comprueba el template de confirmación y que complete el retorno al callback de la aplicación.
+4. Configura también `/update-password` como destino permitido para el flujo de recuperación.
+5. Para producción, configura SMTP propio y revisa límites de envío.
+6. Comprueba los templates de confirmación y recuperación para que respeten los destinos de la aplicación.
 
 No se han cambiado estos ajustes desde el repositorio.
 
