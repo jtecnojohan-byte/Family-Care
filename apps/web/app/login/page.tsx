@@ -40,6 +40,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             {isSignup ? 'Crear cuenta' : 'Iniciar sesión'}
           </button>
         </form>
+        {!isSignup && <p className="switch-mode"><Link href="/forgot-password">¿Olvidaste tu contraseña?</Link></p>}
         <p className="switch-mode">
           {isSignup ? '¿Ya tienes cuenta?' : '¿Primera vez por aquí?'}{' '}
           <Link href={isSignup ? '/login' : '/login?mode=signup'}>
