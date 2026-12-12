@@ -10,19 +10,22 @@ function safeText(value: FormDataEntryValue | null, max = 80) {
 export async function signup(formData: FormData) {
   const displayName = safeText(formData.get('display_name'))
   const email = safeText(formData.get('email'), 254).toLowerCase()
-  const password = safeText(formData.get('password'), 200)
+  const rawPassword = formData.get('password')
+  const password = typeof rawPassword === 'string' ? rawPassword : ''
 
-  if (!displayName || !email || password.length < 10) {
+  if (!displayName || !email || password.length < 10 || password.length > 200) {
     redirect('/login?mode=signup&message=Revisa%20los%20datos.%20La%20clave%20debe%20tener%20al%20menos%2010%20caracteres.')
   }
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const emailRedirectTo = new URL('/auth/confirm', siteUrl).toString()
   const supabase = await createClient()
   const { error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       data: { display_name: displayName },
-      emailRedirectTo: 'https://family-care.invalid/auth/confirm',
+      emailRedirectTo,
     },
   })
 
@@ -36,9 +39,10 @@ export async function signup(formData: FormData) {
 
 export async function login(formData: FormData) {
   const email = safeText(formData.get('email'), 254).toLowerCase()
-  const password = safeText(formData.get('password'), 200)
+  const rawPassword = formData.get('password')
+  const password = typeof rawPassword === 'string' ? rawPassword : ''
 
-  if (!email || !password) {
+  if (!email || !password || password.length > 200) {
     redirect('/login?message=No%20se%20pudo%20iniciar%20sesión.%20Revisa%20los%20datos.')
   }
 
@@ -56,10 +60,14 @@ export async function login(formData: FormData) {
         ? user.user_metadata.display_name.trim().slice(0, 80)
         : (user.email?.split('@')[0] || 'Integrante').slice(0, 80)
 
-    await supabase.from('profiles').upsert(
+    const { error: profileError } = await supabase.from('profiles').upsert(
       { id: user.id, display_name: displayName, locale: 'es-CO' },
       { onConflict: 'id' }
     )
+
+    if (profileError) {
+      redirect('/login?message=La%20sesión%20se%20inició%2C%20pero%20no%20se%20pudo%20cargar%20el%20perfil.%20Intenta%20de%20nuevo.')
+    }
   }
 
   redirect('/account')
