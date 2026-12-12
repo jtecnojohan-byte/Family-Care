@@ -6,7 +6,9 @@ export async function GET(request: NextRequest) {
   const url = request.nextUrl
   const code = url.searchParams.get('code')
   const tokenHash = url.searchParams.get('token_hash')
-  const type = url.searchParams.get('type') as EmailOtpType | null
+  const requestedType = url.searchParams.get('type')
+  const allowedTypes: EmailOtpType[] = ['signup', 'email']
+  const type = allowedTypes.find((candidate) => candidate === requestedType) ?? null
   const supabase = await createClient()
 
   let verified = false
