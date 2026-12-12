@@ -6,7 +6,6 @@ Primera porción funcional de Identity & Access con Next.js App Router y Supabas
 
 - Registro e inicio de sesión con correo y contraseña.
 - Confirmación de correo mediante callback PKCE (y compatibilidad con token hash).
-- Recuperación de contraseña con respuesta neutral y enlace de un solo uso.
 - Sesiones SSR mediante cookies y el proxy de Next.js.
 - Creación idempotente del perfil después de confirmar o iniciar sesión.
 - Página de cuenta protegida y cierre de sesión local.
